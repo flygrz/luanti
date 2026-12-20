@@ -44,7 +44,8 @@ struct SIrrlichtCreationParameters
 #endif
 			PrivateData(0),
 			OGLES2ShaderPath("SHADER_PATH_WAS_NOT_SET"),
-			DriverDebug(false)
+			DriverDebug(false),
+			AllowBackgroundInput(false)
 	{
 	}
 
@@ -229,4 +230,7 @@ struct SIrrlichtCreationParameters
 
 	//! Enable debug and error checks in video driver.
 	bool DriverDebug;
+
+	//! Allow joystick input to be delivered while the application is unfocused.
+	bool AllowBackgroundInput;
 };

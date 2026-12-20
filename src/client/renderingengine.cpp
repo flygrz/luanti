@@ -201,6 +201,7 @@ RenderingEngine::RenderingEngine(MyEventReceiver *receiver)
 	params.Vsync = vsync;
 	params.EventReceiver = receiver;
 	params.DriverDebug = g_settings->getBool("opengl_debug");
+	params.AllowBackgroundInput = g_settings->getBool("allow_background_input");
 
 	// there is no standardized path for these on desktop
 	std::string rel_path = std::string("client") + DIR_DELIM

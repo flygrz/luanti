@@ -1375,8 +1375,10 @@ void Game::processUserInput(f32 dtime)
 		g_touchcontrols = nullptr;
 	}
 
-	// Reset input if window not active or some menu is active
-	if (!device->isWindowActive() || isMenuActive() || guienv->hasFocus(gui_chat_console.get())) {
+	// Reset input if the window is inactive (unless background input is enabled)
+	// or some menu is active.
+	if ((!device->isWindowActive() && !g_settings->getBool("allow_background_input")) ||
+			isMenuActive() || guienv->hasFocus(gui_chat_console.get())) {
 		if (m_game_focused) {
 			m_game_focused = false;
 			infostream << "Game lost focus" << std::endl;

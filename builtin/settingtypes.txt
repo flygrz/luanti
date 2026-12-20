@@ -114,6 +114,11 @@
 
 [*General]
 
+#    Continue processing input while the window is not focused. This enables
+#    background gamepad input but can also send input to an inactive client.
+#    Set this before starting Luanti; restarting is required for changes.
+allow_background_input (Allow background input) bool false
+
 #    Smooths rotation of camera, also called look or mouse smoothing. 0 to disable.
 camera_smoothing (Camera smoothing) float 0.0 0.0 100.0
 
